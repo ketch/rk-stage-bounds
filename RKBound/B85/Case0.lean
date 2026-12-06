@@ -406,7 +406,7 @@ theorem case0_cubic (n : ℕ) (c4 c6 ξ : K) (h1 : ((n : K) + 8) * (c4 + c6 + ξ
 
 /-- **Case 0, step 5**: row 11 (`X11 = 0`), `Y11 = F(αP + βQ)` and `α(2+n) ≡ β(1-ξ) mod p(ξ)`,
 `β(ξ) ≠ 0` (`case0_beta_ne`): `(1-ξ)P + (2+n)Q = 0`. -/
-theorem case0_QP (x : Pt K) (h : x.Hyp0) (h45 : x.c4 = x.c5) (h67 : x.c6 = x.c7)
+theorem case0_QP (x : Pt K) (_h : x.Hyp0) (h45 : x.c4 = x.c5) (h67 : x.c6 = x.c7)
     (hv : ((x.n : K) + 8) * (x.c4 + x.c6 + -2 * x.S / x.R) = 12 ∧
       ((x.n : K) + 7) * ((x.n : K) + 8) * (x.c4 * x.c6 + -2 * x.S / x.R * (x.c4 + x.c6)) = 36 ∧
       ((x.n : K) + 6) * ((x.n : K) + 7) * ((x.n : K) + 8) * (x.c4 * x.c6 * (-2 * x.S / x.R))

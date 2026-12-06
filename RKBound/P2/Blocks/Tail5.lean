@@ -124,7 +124,7 @@ variable [CharZero K] {a : Tab K} {b d v : Vec K} {n e J : ℕ} {H : ℕ → K}
 
 /-- **T5(a)**: `H4 ≠ 0` ⇒ `H1 = H2 = H3 = 0`. -/
 theorem tail5_a (hT : TailData a b d v n (e + 5) J H) (hJ : 4 ≤ J) (hv : ∀ i < e, v i = 0)
-    (hds : d (e + 4) ≠ 0) (hbs : b (e + 4) ≠ 0) (hcs : nodes a (e + 4) ≠ 1) (h4 : H 4 ≠ 0) :
+    (hds : d (e + 4) ≠ 0) (_hbs : b (e + 4) ≠ 0) (_hcs : nodes a (e + 4) ≠ 1) (h4 : H 4 ≠ 0) :
     H 1 = 0 ∧ H 2 = 0 ∧ H 3 = 0 := by
   have hH4 : dot (e + 5) b ((mulA a)^[4] v) ≠ 0 := by rw [hT.hb 4 hJ]; exact h4
   have hlead : ∀ l < 5, (mulA a)^[l] v (e + l) ≠ 0 :=

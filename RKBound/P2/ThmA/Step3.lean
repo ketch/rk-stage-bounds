@@ -98,7 +98,7 @@ theorem d3_mom1 (N : ℕ) (k : K) (ψ : K[X]) : LmomA N (X * (C k * ψ)) = k * m
 
 /-- **A3d**: a monomial h = γ t^d (d = 1, 2, 3) satisfies no row (R1: cor:hankel(a) with k = 3;
 R2, R3: two different values of y). -/
-theorem not_monomial (n : ℕ) {y c8 γ : K} {d : ℕ} (hγ : γ ≠ 0) (hd1 : 1 ≤ d) (hd3 : d ≤ 3)
+theorem not_monomial (n : ℕ) {y c8 γ : K} {d : ℕ} (hγ : γ ≠ 0) (_hd1 : 1 ≤ d) (_hd3 : d ≤ 3)
     (row : RowA) : ¬ RowCond n ((X - C y) * (C γ * X ^ d)) c8 row := by
   have hd0 : ((d : K) + 1) ≠ 0 := Nat.cast_add_one_ne_zero d
   cases row with

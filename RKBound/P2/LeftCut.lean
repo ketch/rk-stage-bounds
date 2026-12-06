@@ -121,7 +121,7 @@ theorem rank_a {m : ℕ → K} {p s k j : ℕ} {a : Tab K} {b : Vec K} (hG : IsG
 
 /-- lem:rank (b): `dim D_k + dim ρ(K^{Λ_k}) ≤ j + dim ρ(ker τ)` (node 55). -/
 theorem rank_b {m : ℕ → K} {p s k j : ℕ} {a : Tab K} {b : Vec K} (hG : IsG m p s a b) (hI : Irred a s)
-    (hj : j ≤ s) (hsj : s - j + k ≤ p) :
+    (_hj : j ≤ s) (hsj : s - j + k ≤ p) :
     Module.finrank K (Dk a s m b k) + Module.finrank K (LinearMap.range (rhoL m k))
       ≤ j + Module.finrank K ((LinearMap.ker (tauL a s b k j)).map (rhoL m k)) := by
   -- (i) `π` vanishes on `ker τ ⊓ ker ρ`
