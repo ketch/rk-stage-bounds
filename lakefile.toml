@@ -1,6 +1,14 @@
 name = "RKBound"
 version = "0.1.0"
-defaultTargets = ["RKBound", "PalomarTemplate", "Challenge", "Solution"]
+defaultTargets = [
+  "RKBound",
+  "PalomarTemplate",
+  "Challenge",
+  "Solution",
+  "ButcherChallenge",
+  "ButcherDefinitionChecks",
+  "ButcherSolution",
+]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -27,3 +35,17 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+# Palomar record for Butcher's stage barriers (Corollary 7). The Challenge and the Solution are
+# separate libraries, so each can be built on its own; the Solution does not import the Challenge.
+[[lean_lib]]
+name = "ButcherChallenge"
+roots = ["Palomar.Butcher.Challenge"]
+
+[[lean_lib]]
+name = "ButcherDefinitionChecks"
+roots = ["Palomar.Butcher.DefinitionChecks"]
+
+[[lean_lib]]
+name = "ButcherSolution"
+roots = ["Palomar.Butcher.Solution"]

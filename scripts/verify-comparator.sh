@@ -7,8 +7,21 @@ set -euo pipefail
 # (NanoDa and con-ron). Nothing is built from a pin; everything that judges
 # comes from `lean-toolchain`, which Palomar requires to be v4.35.0-rc2 or
 # later.
+#
+# Usage: verify-comparator.sh [CONFIG]
+# CONFIG is a Comparator configuration file, given relative to the repository
+# root or as an absolute path. The default is comparator.json.
+if [ "$#" -gt 1 ]; then
+  echo "usage: $0 [CONFIG]" >&2
+  exit 2
+fi
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repository_root"
+source_config=${1:-comparator.json}
+if [ ! -f "$source_config" ]; then
+  echo "error: Comparator config $source_config not found" >&2
+  exit 2
+fi
 
 for required_command in bwrap lake lean python3; do
   if ! command -v "$required_command" >/dev/null 2>&1; then
@@ -32,7 +45,7 @@ done
 # generated copy does the same, so the local check judges as the registry does.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-python3 - comparator.json "$config" "$prefix" <<'PY'
+python3 - "$source_config" "$config" "$prefix" <<'PY'
 import json
 import pathlib
 import sys
