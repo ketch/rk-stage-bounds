@@ -196,26 +196,24 @@ class ValidateFormalizationTest < Minitest::Test
     end
   end
 
-  # The canonical-only workflow is the integration test for the shipped
-  # formalization.yaml. Unit tests must stay independent of that file because
-  # repositories created from this template are required to customize it.
-  def test_template_cli_rejects_a_non_template_surface
-    metadata(CUSTOMIZED_YAML) do |path|
-      output, errors, status = cli("--expect-template", path)
-      refute_predicate status, :success?
-      assert_equal 1, status.exitstatus
-      assert_empty output
-      assert_includes errors, "does not have the expected TEMPLATE sentinel surface"
-      assert_includes errors, "missing expected values: $.project.name"
+  def test_cli_validates_every_given_path
+    metadata(CUSTOMIZED_YAML) do |first|
+      metadata(CUSTOMIZED_YAML) do |second|
+        output, errors, status = cli(first, second)
+        assert_predicate status, :success?
+        assert_equal "#{first} contains no TEMPLATE values\n#{second} contains no TEMPLATE values\n", output
+        assert_empty errors
+      end
     end
+  end
 
-    metadata("project: [unterminated\n") do |path|
-      output, errors, status = cli("--expect-template", path)
-      refute_predicate status, :success?
-      assert_equal 1, status.exitstatus
-      assert_empty output
-      assert_includes errors, "cannot parse #{path} as YAML"
-    end
+  def test_cli_requires_a_path
+    output, errors, status = cli
+    refute_predicate status, :success?
+    assert_equal 2, status.exitstatus
+    assert_empty output
+    assert_includes errors, "expected at least one metadata path"
+    assert_includes errors, "Usage:"
   end
 
   def test_cli_reports_usage_errors_separately
@@ -228,14 +226,22 @@ class ValidateFormalizationTest < Minitest::Test
   end
 end
 
-class MetadataWorkflowRoutingTest < Minitest::Test
-  WORKFLOW = File.read(Pathname(__dir__).parent / ".github/workflows/ci.yml")
-  CONDITIONS = WORKFLOW.lines.map(&:strip).grep(/\Aif:/).freeze
+class RecordMetadataTest < Minitest::Test
+  ROOT = Pathname(__dir__).parent
+  RECORDS = %w[Butcher OrderNine].freeze
+  WORKFLOW = File.read(ROOT / ".github/workflows/ci.yml")
 
-  def test_only_the_canonical_repository_uses_template_mode
-    assert_includes CONDITIONS,
-                    "if: github.repository == 'PalomarRegistry/PalomarTemplate'"
-    assert_includes CONDITIONS,
-                    "if: github.repository != 'PalomarRegistry/PalomarTemplate'"
+  def test_each_record_has_valid_metadata
+    RECORDS.each do |record|
+      assert_empty FormalizationTemplate.validate((ROOT / "Palomar/#{record}/formalization.yaml").to_s)
+    end
+  end
+
+  def test_the_workflow_checks_each_record
+    RECORDS.each do |record|
+      assert_includes WORKFLOW, "Palomar/#{record}/formalization.yaml"
+      assert_includes WORKFLOW, "Palomar/${{ matrix.record }}/comparator.json"
+      assert_includes WORKFLOW, "- #{record}"
+    end
   end
 end

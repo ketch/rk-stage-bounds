@@ -1,23 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Judge Solution against Challenge the way Palomar does: with the `lake
-# comparator` that ships in this project's own toolchain, replaying the proof
-# through Lean's kernel and the toolchain's bundled independent kernels
-# (NanoDa and con-ron). Nothing is built from a pin; everything that judges
-# comes from `lean-toolchain`, which Palomar requires to be v4.35.0-rc2 or
-# later.
+# Judge one record's Solution against its Challenge the way Palomar does: with
+# the `lake comparator` that ships in this project's own toolchain, replaying
+# the proof through Lean's kernel and the toolchain's bundled independent
+# kernels (NanoDa and con-ron). Nothing is built from a pin; everything that
+# judges comes from `lean-toolchain`, which Palomar requires to be v4.35.0-rc2
+# or later.
 #
-# Usage: verify-comparator.sh [CONFIG]
-# CONFIG is a Comparator configuration file, given relative to the repository
-# root or as an absolute path. The default is comparator.json.
-if [ "$#" -gt 1 ]; then
-  echo "usage: $0 [CONFIG]" >&2
+# Usage: verify-comparator.sh CONFIG
+# CONFIG is the Comparator configuration of one record, given relative to the
+# repository root or as an absolute path:
+#   Palomar/Butcher/comparator.json
+#   Palomar/OrderNine/comparator.json
+# There is no default: the repository holds two records, and each is judged by
+# its own run.
+usage() {
+  echo "usage: $0 CONFIG" >&2
+  echo "  CONFIG is Palomar/Butcher/comparator.json or Palomar/OrderNine/comparator.json" >&2
+}
+if [ "$#" -ne 1 ]; then
+  usage
   exit 2
 fi
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repository_root"
-source_config=${1:-comparator.json}
+source_config=$1
 if [ ! -f "$source_config" ]; then
   echo "error: Comparator config $source_config not found" >&2
   exit 2

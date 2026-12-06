@@ -8,54 +8,6 @@ module FormalizationTemplate
   SENTINEL = /\ATEMPLATE(?::|\z)/
   REQUIRED_LICENSE = "Apache-2.0"
   REQUIRED_SECTIONS = %w[project classification automation review].freeze
-  EXPECTED_TEMPLATE_PATHS = [
-    "$.project.name",
-    "$.project.description",
-    "$.project.authors[0]",
-    "$.project.responsible_maintainers[0]",
-    "$.classification.arxiv[0]",
-    "$.classification.msc2020[0]",
-    "$.sources[0].title",
-    "$.sources[0].authors[0]",
-    "$.sources[0].contributors[0].name",
-    "$.sources[0].contributors[0].role",
-    "$.sources[0].id",
-    "$.sources[0].type",
-    "$.sources[0].location",
-    "$.sources[0].relationship",
-    "$.sources[0].note",
-    "$.sources[0].license",
-    "$.sources[0].author_endorsement",
-    "$.related_formalizations[0].id",
-    "$.related_formalizations[0].relationship",
-    "$.related_formalizations[0].note",
-    "$.status.scope",
-    "$.status.sorry_count",
-    "$.status.sorry_in_definitions",
-    "$.status.axioms[0]",
-    "$.automation.methods[0].method",
-    "$.automation.methods[0].models[0]",
-    "$.automation.methods[0].framework",
-    "$.automation.methods[0].tool_setup",
-    "$.automation.methods[0].cost.wall_time",
-    "$.automation.methods[0].cost.spend_usd",
-    "$.automation.methods[0].cost.hardware",
-    "$.automation.methods[0].prompting_notes",
-    "$.automation.spend_usd",
-    "$.automation.notes",
-    "$.fidelity.divergences",
-    "$.review.status",
-    "$.review.reviewers[0]",
-    "$.review.notes",
-    "$.alignment.namespace",
-    "$.alignment.statements[0].source",
-    "$.alignment.statements[0].lean",
-    "$.alignment.statements[0].module",
-    "$.alignment.statements[0].status",
-    "$.alignment.statements[0].note",
-    "$.acknowledgements"
-  ].freeze
-
   class ValidationError < StandardError; end
 
   def self.load_document(path)
@@ -101,7 +53,7 @@ module FormalizationTemplate
     end
   end
 
-  def self.validate(path, expect_template: false)
+  def self.validate(path)
     document = load_document(path)
     unless document["version"] == "v0.4"
       raise ValidationError,
@@ -121,18 +73,6 @@ module FormalizationTemplate
     end
 
     placeholders = placeholder_paths(document)
-    if expect_template
-      missing = EXPECTED_TEMPLATE_PATHS - placeholders
-      unexpected = placeholders - EXPECTED_TEMPLATE_PATHS
-      return placeholders if missing.empty? && unexpected.empty?
-
-      details = []
-      details << "missing expected values: #{missing.join(', ')}" unless missing.empty?
-      details << "unexpected values: #{unexpected.join(', ')}" unless unexpected.empty?
-      raise ValidationError,
-            "#{path} does not have the expected TEMPLATE sentinel surface; #{details.join('; ')}"
-    end
-
     return placeholders if placeholders.empty?
 
     locations = placeholders.map { |item| "  #{item}" }.join("\n")
@@ -144,22 +84,14 @@ module FormalizationTemplate
   end
 
   def self.run_cli(arguments, output: $stdout, errors: $stderr)
-    expect_template = false
     parser = OptionParser.new do |options|
-      options.banner = "Usage: #{File.basename($PROGRAM_NAME)} [--expect-template] [formalization.yaml]"
-      options.on(
-        "--expect-template",
-        "require the canonical template's exact TEMPLATE sentinel surface"
-      ) { expect_template = true }
+      options.banner = "Usage: #{File.basename($PROGRAM_NAME)} formalization.yaml [formalization.yaml ...]"
     end
-    remaining = parser.parse(arguments)
-    raise OptionParser::InvalidArgument, "expected at most one metadata path" if remaining.length > 1
+    paths = parser.parse(arguments)
+    raise OptionParser::MissingArgument, "expected at least one metadata path" if paths.empty?
 
-    path = remaining.fetch(0, "formalization.yaml")
-    placeholders = validate(path, expect_template: expect_template)
-    if expect_template
-      output.puts "#{path} contains the expected #{placeholders.length} TEMPLATE values"
-    else
+    paths.each do |path|
+      validate(path)
       output.puts "#{path} contains no TEMPLATE values"
     end
     0

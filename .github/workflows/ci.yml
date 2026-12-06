@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  license:
-    name: Check metadata and Apache licence default
+  metadata:
+    name: Check record metadata and Apache licence
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -27,12 +27,10 @@ jobs:
           bundler-cache: true
       - name: Test the metadata validator
         run: ruby test/validate_formalization_test.rb
-      - name: Check the canonical template sentinel surface
-        if: github.repository == 'PalomarRegistry/PalomarTemplate'
-        run: ruby scripts/validate-formalization.rb --expect-template
-      - name: Reject retained template values in a derived repository
-        if: github.repository != 'PalomarRegistry/PalomarTemplate'
-        run: ruby scripts/validate-formalization.rb
+      - name: Validate the metadata of the Butcher record
+        run: ruby scripts/validate-formalization.rb Palomar/Butcher/formalization.yaml
+      - name: Validate the metadata of the order-nine record
+        run: ruby scripts/validate-formalization.rb Palomar/OrderNine/formalization.yaml
       - name: Detect the repository licence
         run: |
           bundle exec licensee detect LICENSE --json --no-packages --no-readme > "$RUNNER_TEMP/license.json"
@@ -42,48 +40,18 @@ jobs:
             abort "LICENSE is not detected exactly as Apache-2.0" unless identifiers == ["Apache-2.0"]
           ' "$RUNNER_TEMP/license.json"
 
-  submission-link:
-    name: Check where the README sends a submitter
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Check the submission form the README names
-        # Require the current destination as well as rejecting the retired one;
-        # a missing or misspelt link would pass a negative-only check. Limit the
-        # rejection to Palomar's form because other issue trackers are valid.
-        run: |
-          python3 - <<'PY'
-          import pathlib
-          import re
-
-          form = "https://submit.palomar-registry.org/"
-          retired = re.compile(r"PalomarSubmission/issues/new")
-          failed = False
-          if form not in pathlib.Path("README.md").read_text():
-              print(f"README.md: does not send a submitter to {form}")
-              failed = True
-          for document in sorted(pathlib.Path(".").rglob("*.md")):
-              if ".lake" in document.parts:
-                  continue
-              for number, line in enumerate(document.read_text().splitlines(), 1):
-                  if retired.search(line):
-                      print(f"{document}:{number}: that submission form was deleted; submissions go to {form}")
-                      failed = True
-          raise SystemExit(failed)
-          PY
-
   build:
-    name: Build with Lean
+    name: Build the proof library and both records
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
+      # `lake build` builds the default targets: RKBound, both Challenges, the
+      # definition checks and both Solutions.
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: true
@@ -91,7 +59,9 @@ jobs:
   docs:
     name: Build API documentation
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # doc-gen4 also generates the documentation of Mathlib, which RKBound
+    # imports as a whole; this is the slowest job.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -107,7 +77,7 @@ jobs:
           MATHLIB_NO_CACHE_ON_UPDATE: "1"
           DISABLE_EQUATIONS: "1"
           DOCGEN_SRC: github
-        run: lake build PalomarTemplate:docs
+        run: lake build RKBound:docs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: api-documentation
@@ -115,9 +85,16 @@ jobs:
           if-no-files-found: error
 
   comparator:
-    name: Check statement against solution
+    # One job for each record, so the two verdicts are reported separately.
+    name: Comparator (${{ matrix.record }})
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        record:
+          - Butcher
+          - OrderNine
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -134,5 +111,5 @@ jobs:
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Run the toolchain's lake comparator
-        run: ./scripts/verify-comparator.sh
+      - name: Judge the Solution against the Challenge with lake comparator
+        run: ./scripts/verify-comparator.sh Palomar/${{ matrix.record }}/comparator.json

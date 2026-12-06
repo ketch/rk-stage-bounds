@@ -113,11 +113,12 @@ claimed.
 
 ## Other files
 
-The root files `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml`, and
-the directories `PalomarTemplate/` and `docbuild/`, are unmodified parts of the
-[Palomar](https://palomar-registry.org/) project template from which this repository was started.
-They are not part of either result. The two records are prepared for the Palomar registry, whose
-submission form is at <https://submit.palomar-registry.org/>.
+- [CONTRIBUTING.md](CONTRIBUTING.md) describes the layout of the repository and the checks to run
+  before changing it.
+- [docbuild/](docbuild) builds API documentation of the proof development with doc-gen4
+  (`cd docbuild && DISABLE_EQUATIONS=1 lake build RKBound:docs`).
+- The two records are prepared for the [Palomar](https://palomar-registry.org/) registry of
+  formalizations.
 
 ## License
 
