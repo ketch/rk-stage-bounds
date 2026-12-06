@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for the record in Palomar/Butcher.
+version: "v0.4"
+
+project:
+  name: "Butcher's stage barriers for explicit Runge–Kutta methods from the rooted caterpillar conditions"
+  description: >-
+    Lower bounds on the number of stages of an explicit Runge–Kutta method, proved from a subset
+    of the order conditions and over an arbitrary field of characteristic zero. A rooted
+    caterpillar is a rooted tree in which every vertex has at most one child that is not a leaf.
+    Let A be a strictly lower-triangular s-by-s matrix and b a weight vector over a field K of
+    characteristic zero, with abscissas c = Ae, and suppose that the order condition
+    b^T Phi(T) = 1/gamma(T) holds for every rooted caterpillar T with at most p vertices. Then
+    (i) s > p + n for every integer n >= 0 with p >= u_n, where u_0 = 5 and
+    u_{n+1} = floor((4 u_n + 2n + 3)/3) (Butcher, 1975), and (ii) s >= p + 3 if p >= 8
+    (Butcher, 1985). In particular orders 5, 6, 7 and 8 need at least 6, 7, 9 and 11 stages.
+    Butcher proved these barriers for Runge–Kutta methods with real coefficients; the formulation with the rooted caterpillar conditions over fields of characteristic zero is
+    Corollary 7 of the manuscript cited below. The rooted caterpillar conditions are the order
+    conditions for linear non-autonomous problems y' = M(t)y; that equivalence is proved in the
+    manuscript and is not part of this formalization.
+  authors:
+    - "David I. Ketcheson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "David I. Ketcheson"
+
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["65L06"]
+
+sources:
+  - title: "The minimum number of stages for explicit Runge–Kutta methods applied to linear non-autonomous problems"
+    authors:
+      - "David I. Ketcheson"
+    type: "manuscript"
+    relationship: "formalizes"
+    note: >-
+      Corollary 7 of the manuscript is the formalized statement: Butcher's two stage barriers,
+      with the hypothesis reduced to the rooted caterpillar conditions and the coefficients
+      taken in an arbitrary field of characteristic zero. The manuscript also records the
+      corrections to the published arguments that the proof needs (see the notes on the two
+      papers of Butcher below).
+    author_endorsement: "participated"
+  - title: "An order bound for Runge–Kutta methods"
+    authors:
+      - "J. C. Butcher"
+    id: "doi:10.1137/0712025"
+    type: "article"
+    location: "SIAM Journal on Numerical Analysis 12(3) (1975), 304–315"
+    relationship: "adapts"
+    note: >-
+      Source of the first barrier (Theorem 1.1) and of its proof, which the Lean proof follows.
+      Two corrections to the proof of Theorem 4.3 are used, as described in the manuscript: when
+      p is even and 2s = 3p - 6, one entry of the products U_i V_i is not determined by the
+      conditions through order p and the rank argument is completed with Sylvester's inequality;
+      and an exponent in the definition of the columns of V_3 is changed from j - q - 1 to j - q.
+  - title: "The non-existence of ten stage eighth order explicit Runge–Kutta methods"
+    authors:
+      - "J. C. Butcher"
+    id: "doi:10.1007/BF01935372"
+    type: "article"
+    location: "BIT 25 (1985), 521–540"
+    relationship: "adapts"
+    note: >-
+      Source of the second barrier and of its proof, which the Lean proof follows in the weighted
+      form used by Butcher (order 8 + n with 10 + n stages). Corrections to several rows of
+      Table 2.1 (rows 13, 16, 18 and 20) and to a coefficient in case 16 are used, as described
+      in the manuscript.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the algebraic statement of Corollary 7, as the single theorem
+    ERKLowerBounds.caterpillar_stage_barriers with both conclusions, for every field of
+    characteristic zero, every s, and every p. The Challenge file defines rooted trees, their
+    order and density, elementary weights, rooted caterpillars and the sequence u, and imports
+    only Mathlib. The proof development (directory RKBound) contains Lean proofs of Butcher's
+    1975 and 1985 arguments in the generality needed, including the corrections noted under
+    sources; it uses only the conditions of rooted caterpillars with at least two vertices.
+    Not formalized: the equivalence between the rooted caterpillar conditions and order of
+    accuracy on linear non-autonomous differential equations, the single skew-symmetric test
+    problem, and the existence of methods attaining the bounds. These are proved or cited in
+    the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Mathematical work: agents developed and checked the mathematics with the author, drafted
+        the manuscript, and wrote the Lean proof development (directory RKBound), working from
+        the manuscript and Butcher's papers, with Lean 4 and Mathlib as the checker.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local laptop and a 64-core workstation"
+      prompting_notes: "n/a"
+    - method: "other"
+      models: ["GPT-6.2 Astra"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        Mathematical work: assisted in developing the mathematics and in editing the manuscript, in conversation with
+        the author.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "n/a"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Repository preparation: migration of the proof development to Lean's module system, the
+        Challenge and Solution files of this record (including the bridge between the Challenge
+        definitions and the proof development), the Comparator configuration, this metadata
+        file, the README and the CI configuration.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local laptop and a 64-core workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Claude Opus 5.5 and GPT-6.2 Astra assisted with the mathematics and the manuscript, and
+    Claude Opus 5.5 wrote the Lean proof development. Claude Fable 5.2 prepared this repository
+    and record. David I. Ketcheson directed the work and
+    audited the public Challenge statement and its definitions against Corollary 7 of the
+    manuscript. The proofs were checked by machine: Lean's kernel and the independent kernels nanoda
+    and con-ron, run by lake comparator in its sandbox.
+
+fidelity:
+  divergences: >-
+    No divergence in mathematical content from Corollary 7 is known. Differences of
+    presentation: stages are indexed from 0 (Fin s); a rooted tree is represented by the list of
+    the subtrees at its root, so one tree has several representations, and all quantities used
+    are independent of the order of the list; the abscissas c = Ae do not appear as a separate
+    vector, because the elementary-weight recursion produces them.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "David I. Ketcheson"
+  notes: >-
+    David I. Ketcheson audited the Challenge file (the statement and every definition it uses)
+    against Corollary 7. This audit concerns the statement only. The correctness of the proof
+    rests on machine verification: lake comparator accepts the Solution against the Challenge
+    with the permitted axioms propext, Quot.sound and Classical.choice, under Lean's kernel,
+    nanoda and con-ron. No independent human review of the Lean proofs is claimed.
+
+alignment:
+  namespace: "ERKLowerBounds"
+  statements:
+    - source: "Corollary 7 of the manuscript (both parts)"
+      lean: "ERKLowerBounds.caterpillar_stage_barriers"
+      module: "Palomar.Butcher.Solution"
+      status: "proved"
+      note: >-
+        Stated in Palomar/Butcher/Challenge.lean and proved in Palomar/Butcher/Solution.lean from
+        RK.matrix_caterpillar_stage_barriers (RKBound/Release.lean). The Solution repeats the
+        Challenge's definitions and does not import the Challenge.
+
+acknowledgements: >-
+  Lean 4 and Mathlib. J. C. Butcher's papers of 1975 and 1985, whose proofs the formalization
+  follows. Claude Fable 5.2 and Claude Opus 5.5 (Anthropic) and GPT-6.2 Astra (OpenAI).

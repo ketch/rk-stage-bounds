@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for the record in Palomar/OrderNine.
+version: "v0.4"
+
+project:
+  name: "Explicit Runge–Kutta methods of order p >= 9 need at least p + 4 stages"
+  description: >-
+    A lower bound on the number of stages of an explicit Runge–Kutta method of order nine or
+    higher, proved from a subset of the order conditions and over an arbitrary field of
+    characteristic zero. A rooted caterpillar is a rooted tree in which every vertex has at most
+    one child that is not a leaf. Let A be a strictly lower-triangular s-by-s matrix and b a
+    weight vector over a field K of characteristic zero, with abscissas c = Ae, and let p >= 9.
+    If the order condition b^T Phi(T) = 1/gamma(T) holds for every rooted caterpillar T with
+    2 <= |T| <= p vertices, then s >= p + 4. The condition b^T e = 1 of the one-vertex tree is
+    not assumed. Every explicit Runge–Kutta method of order p satisfies the hypothesis, so such
+    a method of order p >= 9 has at least p + 4 stages; for p = 9 this is the lower bound of
+    thirteen stages. Butcher's results give s >= p + 3 for p >= 8. The existence of a 13-stage
+    method of order nine is a separate result and is not part of this formalization.
+  authors:
+    - "David I. Ketcheson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "David I. Ketcheson"
+
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["65L06"]
+
+sources:
+  - title: "A stage bound for explicit Runge–Kutta methods of order nine and higher"
+    authors:
+      - "David I. Ketcheson"
+    type: "manuscript"
+    relationship: "formalizes"
+    note: >-
+      The formalized statement is the stage lower bound in part (a) of the main theorem of the
+      manuscript. Part (a) also records that thirteen stages are attained at order nine over the
+      real numbers; attainment is not formalized. The manuscript
+      proves it from the emptiness of the weighted caterpillar systems Sp_n(9,12) for every
+      n >= 0, which it reduces to two statements about the last abscissa (its Theorems A and B)
+      and to Butcher's 1985 result.
+    author_endorsement: "participated"
+  - title: "The non-existence of ten stage eighth order explicit Runge–Kutta methods"
+    authors:
+      - "J. C. Butcher"
+    id: "doi:10.1007/BF01935372"
+    type: "article"
+    location: "BIT 25 (1985), 521–540"
+    relationship: "background"
+    note: >-
+      The proof uses Butcher's result in its weighted form (no tableau satisfies the weighted
+      caterpillar conditions of order 8 with 10 stages). The proof development contains a Lean
+      proof of that result; see the record in Palomar/Butcher of this repository.
+  - title: "An explicit 13-stage Runge–Kutta method of order 9 with exact algebraic coefficients"
+    authors:
+      - "M. Moenius"
+    id: "doi:10.5281/zenodo.23874041"
+    type: "preprint"
+    relationship: "background"
+    note: >-
+      Shows that thirteen stages suffice for order nine over the real numbers. Attainment is not
+      formalized in this record.
+
+related_formalizations:
+  - id: "https://github.com/dzhang314/RKResearch"
+    relationship: "independent"
+    note: >-
+      D. K. Zhang's repository contains an earlier Lean proof that an explicit Runge–Kutta method
+      of order nine has at least thirteen stages, over ordered fields and assuming all
+      rooted-tree order conditions through order nine
+      (RKCert.Paired.explicit_order_nine_at_least_thirteen, read at commit
+      d325941d905e530e22816382d7b6d726466a42ed). The present record covers every field of
+      characteristic zero and every p >= 9, and assumes only the rooted caterpillar conditions of
+      orders 2 through p. No code or proof from that repository is used here.
+
+status:
+  scope: >-
+    Formalized: the single theorem ERKOrderNine.caterpillar_stage_bound, for every field of
+    characteristic zero, every s, and every p >= 9: the rooted caterpillar conditions of orders
+    2 through p imply s >= p + 4. The Challenge file defines rooted trees, their order and
+    density, elementary weights and rooted caterpillars, and imports only Mathlib. Internally,
+    the proof development (directory RKBound) proves stronger weighted statements that are not
+    part of the public theorem: for every n >= 0 the weighted caterpillar system with weight
+    (1-t)^n/n!, order 9 and 12 stages has no solution, and consequently the same bound
+    s >= p + 4 holds for the weighted systems with every n. The public theorem is the case
+    n = 0, stated with rooted trees. Polynomial identity certificates are checked by kernel
+    evaluation (decide +kernel); native_decide is not used. Not formalized: the existence of a
+    13-stage method of order nine (attainment), and the equivalence between the rooted
+    caterpillar conditions and order of accuracy on linear non-autonomous differential
+    equations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Mathematical work: agents developed and checked the mathematics with the author, drafted
+        the manuscript, and wrote the Lean proof development (directory RKBound), working from
+        the manuscript, with Lean 4 and Mathlib as the checker.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local laptop and a 64-core workstation"
+      prompting_notes: "n/a"
+    - method: "other"
+      models: ["GPT-6.2 Astra"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        Mathematical work: proposed proofs of the two statements about the last abscissa to which the
+        manuscript reduces the bound (its Theorems A and B), and reviewed other parts of the
+        argument, in conversation with the author. These proofs were then checked independently
+        and formalized in Lean.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "n/a"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Repository preparation: migration of the proof development to Lean's module system, the
+        Challenge and Solution files of this record (including the bridge between the Challenge
+        definitions and the proof development), the Comparator configuration, this metadata
+        file, the README and the CI configuration.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local laptop and a 64-core workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Claude Opus 5.5 and GPT-6.2 Astra assisted with the mathematics and the manuscript, and
+    Claude Opus 5.5 wrote the Lean proof development. Claude Fable 5.2 prepared this repository
+    and record. David I. Ketcheson directed the work and
+    audited the public Challenge statement and its definitions against the manuscript. The proofs were checked by machine: Lean's kernel and the independent kernels nanoda
+    and con-ron, run by lake comparator in its sandbox.
+
+fidelity:
+  divergences: >-
+    The manuscript states its results for the weighted caterpillar systems in word form; the
+    public theorem states the unweighted case with rooted trees. The two agree because the
+    rooted caterpillars with at least two vertices correspond one-to-one to the words, with the
+    same order conditions; the Solution proves the direction it needs. Differences of
+    presentation: stages are indexed from 0 (Fin s); a rooted tree is represented by the list of
+    the subtrees at its root, so one tree has several representations, and all quantities used
+    are independent of the order of the list; the abscissas c = Ae do not appear as a separate
+    vector, because the elementary-weight recursion produces them. No divergence in
+    mathematical content from the stage lower bound in part (a) of the main theorem is known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "David I. Ketcheson"
+  notes: >-
+    David I. Ketcheson audited the Challenge file (the statement and every definition it uses)
+    against the manuscript, and asked for the hypothesis to be restricted to orders 2 through p
+    so that b^T e = 1 is not assumed. This audit concerns the statement only. The correctness of
+    the proof rests on machine verification: lake comparator accepts the Solution against the
+    Challenge with the permitted axioms propext, Quot.sound and Classical.choice, under Lean's
+    kernel, nanoda and con-ron. No independent human review of the Lean proofs is claimed.
+
+alignment:
+  namespace: "ERKOrderNine"
+  statements:
+    - source: "The stage lower bound in part (a) of the main theorem of the manuscript"
+      lean: "ERKOrderNine.caterpillar_stage_bound"
+      module: "Palomar.OrderNine.Solution"
+      status: "proved"
+      note: >-
+        Stated in Palomar/OrderNine/Challenge.lean and proved in Palomar/OrderNine/Solution.lean
+        from RK.stage_bound_matrix_cat_unconditional (RKBound/Final.lean) with n = 0. The
+        Solution repeats the Challenge's definitions and does not import the Challenge.
+
+acknowledgements: >-
+  Lean 4 and Mathlib. J. C. Butcher's 1985 paper, on which the argument builds. Claude
+  Fable 5.2 and Claude Opus 5.5 (Anthropic) and GPT-6.2 Astra (OpenAI).
