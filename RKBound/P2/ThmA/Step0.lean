@@ -124,6 +124,7 @@ theorem lin_eqs (ν : ℕ) (q : K[X]) (α β γ : K) :
       ← momR_def]
     ring
 
+omit [CharZero K] in
 /-- **A0k instance** (eq:leftid with disjoint supports; used by A1f, A2e1, A3a). A left vector
 of order 5 supported on stages 1..5 (Lean 0..4) and a right combination of length ≤ 2 vanishing
 on stages 1..5 give `∫ q h ω_ν = ∫ q t h ω_ν = ∫ q Jh ω_ν = 0`. -/

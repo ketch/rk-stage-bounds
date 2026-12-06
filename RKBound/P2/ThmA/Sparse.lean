@@ -82,6 +82,7 @@ theorem peS_cm0 (n k N : ℕ) (h : k ≤ N) :
       ∏ l ∈ Finset.Ico (k + 2) (N + 2), ((n : K) + l)) := by
   simpa using peS_cm (K := K) n 0 k N (by omega)
 
+omit [CharZero K] in
 theorem peS_Ladd (N : ℕ) (p q : K[X]) : LmomA N (p + q) = LmomA N p + LmomA N q :=
   map_add _ _ _
 
@@ -346,6 +347,7 @@ theorem y_root_m1 (n : ℕ) (x y a0 a1 a2 a3 : K) (hM : MomNorm n (psiA a0 a1 a2
 
 /-! ## S5–S7: eq:ratio -/
 
+omit [CharZero K] in
 /-- S6 (any d): if ψ ⊥ P_2 for t^d (1−t)^n and ψ(y) = 0, then for every cubic F,
 `L_n(t^d q_y F) = F(y) · L_n(t^d q_y)`. Polynomial identity (blueprint erratum F3):
 q_y (F − F(y)) = (ψ − ψ(y)) D_F with D_F = (F − F(y))/(t − y) ∈ P_2. -/
