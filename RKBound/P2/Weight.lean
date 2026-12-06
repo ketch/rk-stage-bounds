@@ -284,7 +284,7 @@ theorem paW_Wdim [CharZero K] {a : Tab K} {r q : ℕ} (h : Irred a r) (hq : q �
       have := congrFun hLy ⟨i + 1 - q, by omega⟩
       simp only [L, LinearMap.comp_apply, Submodule.subtype_apply, paW_tail, LinearMap.pi_apply,
         Pi.zero_apply] at this
-      rw [dif_pos (by omega)] at this
+      rw [dite_eq_left (by omega)] at this
       simp only [LinearMap.proj_apply, projP_apply] at this
       rwa [show q - 2 + (i + 1 - q) + 1 = i by omega] at this
     have h0 := paW_Wdim_inj h hq hu hz
