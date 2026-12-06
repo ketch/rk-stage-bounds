@@ -8,6 +8,8 @@ defaultTargets = [
   "ButcherChallenge",
   "ButcherDefinitionChecks",
   "ButcherSolution",
+  "OrderNineChallenge",
+  "OrderNineSolution",
 ]
 
 [leanOptions]
@@ -49,3 +51,13 @@ roots = ["Palomar.Butcher.DefinitionChecks"]
 [[lean_lib]]
 name = "ButcherSolution"
 roots = ["Palomar.Butcher.Solution"]
+
+# Palomar record for the stage bound s >= p + 4 for p >= 9. As above, the Solution does not import
+# the Challenge.
+[[lean_lib]]
+name = "OrderNineChallenge"
+roots = ["Palomar.OrderNine.Challenge"]
+
+[[lean_lib]]
+name = "OrderNineSolution"
+roots = ["Palomar.OrderNine.Solution"]

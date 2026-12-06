@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Palomar.OrderNine.Challenge",
+  "solution_module": "Palomar.OrderNine.Solution",
+  "theorem_names": ["ERKOrderNine.caterpillar_stage_bound"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
