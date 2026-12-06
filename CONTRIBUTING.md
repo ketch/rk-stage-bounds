@@ -58,8 +58,10 @@ lake build
 
 `lake build` builds the proof development and both records.
 `verify-comparator.sh` takes the configuration of one record and has no
-default; it needs Linux with `bwrap` (bubblewrap). CI runs the same checks,
-with one Comparator job for each record.
+default; it needs Linux with `bwrap` (bubblewrap). CI runs the same checks
+except the documentation build, with one Comparator job for each record. The
+documentation build is run by hand; besides the Lean sources it generates the
+documentation of Mathlib, which takes a large amount of memory and time.
 
 ## Module system and file sizes
 
