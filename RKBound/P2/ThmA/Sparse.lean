@@ -82,6 +82,7 @@ theorem peS_cm0 (n k N : ℕ) (h : k ≤ N) :
       ∏ l ∈ Finset.Ico (k + 2) (N + 2), ((n : K) + l)) := by
   simpa using peS_cm (K := K) n 0 k N (by omega)
 
+omit [CharZero K] in
 theorem peS_Ladd (N : ℕ) (p q : K[X]) : LmomA N (p + q) = LmomA N p + LmomA N q :=
   map_add _ _ _
 
@@ -94,7 +95,7 @@ theorem peS_c0 (n : ℕ) : (catMom n 0 : K) = catMom n 8 * (1 / 40320 * (((n : K
   rw [peS_cm0 n 0 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -102,7 +103,7 @@ theorem peS_c1 (n : ℕ) : (catMom n 1 : K) = catMom n 8 * (1 / 40320 * (((n : K
   rw [peS_cm0 n 1 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -110,7 +111,7 @@ theorem peS_c2 (n : ℕ) : (catMom n 2 : K) = catMom n 8 * (2 / 40320 * (((n : K
   rw [peS_cm0 n 2 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -118,7 +119,7 @@ theorem peS_c3 (n : ℕ) : (catMom n 3 : K) = catMom n 8 * (6 / 40320 * (((n : K
   rw [peS_cm0 n 3 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -126,7 +127,7 @@ theorem peS_c4 (n : ℕ) : (catMom n 4 : K) = catMom n 8 * (24 / 40320 * (((n : 
   rw [peS_cm0 n 4 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -134,7 +135,7 @@ theorem peS_c5 (n : ℕ) : (catMom n 5 : K) = catMom n 8 * (120 / 40320 * (((n :
   rw [peS_cm0 n 5 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -142,7 +143,7 @@ theorem peS_c6 (n : ℕ) : (catMom n 6 : K) = catMom n 8 * (720 / 40320 * (((n :
   rw [peS_cm0 n 6 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -150,7 +151,7 @@ theorem peS_c7 (n : ℕ) : (catMom n 7 : K) = catMom n 8 * (5040 / 40320 * (((n 
   rw [peS_cm0 n 7 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -158,7 +159,7 @@ theorem peS_d0 (n : ℕ) : (catMom (n + 1) 0 : K) = catMom n 8 * (1 / 40320 * ((
   rw [peS_cm n 1 0 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -166,7 +167,7 @@ theorem peS_d1 (n : ℕ) : (catMom (n + 1) 1 : K) = catMom n 8 * (1 / 40320 * ((
   rw [peS_cm n 1 1 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -174,7 +175,7 @@ theorem peS_d2 (n : ℕ) : (catMom (n + 1) 2 : K) = catMom n 8 * (2 / 40320 * ((
   rw [peS_cm n 1 2 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -182,7 +183,7 @@ theorem peS_d3 (n : ℕ) : (catMom (n + 1) 3 : K) = catMom n 8 * (6 / 40320 * ((
   rw [peS_cm n 1 3 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -190,7 +191,7 @@ theorem peS_d4 (n : ℕ) : (catMom (n + 1) 4 : K) = catMom n 8 * (24 / 40320 * (
   rw [peS_cm n 1 4 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -198,7 +199,7 @@ theorem peS_d5 (n : ℕ) : (catMom (n + 1) 5 : K) = catMom n 8 * (120 / 40320 * 
   rw [peS_cm n 1 5 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -206,7 +207,7 @@ theorem peS_d6 (n : ℕ) : (catMom (n + 1) 6 : K) = catMom n 8 * (720 / 40320 * 
   rw [peS_cm n 1 6 8 (by norm_num)]
   congr 1
   simp only [Finset.prod_Ico_eq_prod_range, Finset.prod_range_succ, Finset.prod_range_zero,
-    Nat.factorial, Nat.reduceAdd, Nat.reduceSub, Nat.reduceMul]
+    Nat.factorial, Nat.reduceAdd, Nat.reduceSub]
   push_cast
   ring
 
@@ -214,12 +215,12 @@ theorem peS_rel_m4 (n : ℕ) (x a0 a1 a2 a3 : K) (hM : MomNorm n (psiA a0 a1 a2 
     -(((n : K) + 5) * ((n : K) + 6) * ((n : K) + 7)) * a0 - a3 * (24) = 0 ∧ -(((n : K) + 5) * ((n : K) + 6) * ((n : K) + 7)) * a1 - a3 * (-36 * (n : K) - 180) = 0 ∧ -(((n : K) + 5) * ((n : K) + 6) * ((n : K) + 7)) * a2 - a3 * (12 * (n : K) ^ 2 + 132 * (n : K) + 360) = 0 := by
   obtain ⟨h1, h2, h3, -⟩ := hM
   rw [show (X * psiA a0 a1 a2 a3 : K[X]) = C (a0) * X ^ 1 + C (a1) * X ^ 2 + C (a2) * X ^ 3 + C (a3) * X ^ 4 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h1
+    simp only [psiA]; ring] at h1
   rw [show (X ^ 2 * psiA a0 a1 a2 a3 : K[X]) = C (a0) * X ^ 2 + C (a1) * X ^ 3 + C (a2) * X ^ 4 + C (a3) * X ^ 5 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h2
+    simp only [psiA]; ring] at h2
   rw [show (X ^ 3 * psiA a0 a1 a2 a3 : K[X]) = C (a0) * X ^ 3 + C (a1) * X ^ 4 + C (a2) * X ^ 5 + C (a3) * X ^ 6 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h3
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c0, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h1 h2 h3
+    simp only [psiA]; ring] at h3
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6] at h1 h2 h3
   have hW := peS_W (K := K) n
   refine ⟨?_, ?_, ?_⟩
   · have key : catMom n 8 * ((1 * ((n : K) + 1) * ((n : K) + 2) * ((n : K) + 8) * ((n : K) + 9)) * (-(((n : K) + 5) * ((n : K) + 6) * ((n : K) + 7)) * a0 - a3 * (24))) = 0 := by
@@ -245,12 +246,12 @@ theorem peS_rel_m1 (n : ℕ) (x a0 a1 a2 a3 : K) (hM : MomNorm n (psiA a0 a1 a2 
     -(((n : K) + 6) * ((n : K) + 7) * ((n : K) + 8)) * a0 - a3 * (60) = 0 ∧ -(((n : K) + 6) * ((n : K) + 7) * ((n : K) + 8)) * a1 - a3 * (-60 * (n : K) - 360) = 0 ∧ -(((n : K) + 6) * ((n : K) + 7) * ((n : K) + 8)) * a2 - a3 * (15 * (n : K) ^ 2 + 195 * (n : K) + 630) = 0 := by
   obtain ⟨-, h1, h2, h3⟩ := hM
   rw [show (X ^ 2 * psiA a0 a1 a2 a3 : K[X]) = C (a0) * X ^ 2 + C (a1) * X ^ 3 + C (a2) * X ^ 4 + C (a3) * X ^ 5 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h1
+    simp only [psiA]; ring] at h1
   rw [show (X ^ 3 * psiA a0 a1 a2 a3 : K[X]) = C (a0) * X ^ 3 + C (a1) * X ^ 4 + C (a2) * X ^ 5 + C (a3) * X ^ 6 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h2
+    simp only [psiA]; ring] at h2
   rw [show (X ^ 4 * psiA a0 a1 a2 a3 : K[X]) = C (a0) * X ^ 4 + C (a1) * X ^ 5 + C (a2) * X ^ 6 + C (a3) * X ^ 7 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h3
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c0, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h1 h2 h3
+    simp only [psiA]; ring] at h3
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h1 h2 h3
   have hW := peS_W (K := K) n
   refine ⟨?_, ?_, ?_⟩
   · have key : catMom n 8 * ((1 * ((n : K) + 1) * ((n : K) + 2) * ((n : K) + 9)) * (-(((n : K) + 6) * ((n : K) + 7) * ((n : K) + 8)) * a0 - a3 * (60))) = 0 := by
@@ -346,6 +347,7 @@ theorem y_root_m1 (n : ℕ) (x y a0 a1 a2 a3 : K) (hM : MomNorm n (psiA a0 a1 a2
 
 /-! ## S5–S7: eq:ratio -/
 
+omit [CharZero K] in
 /-- S6 (any d): if ψ ⊥ P_2 for t^d (1−t)^n and ψ(y) = 0, then for every cubic F,
 `L_n(t^d q_y F) = F(y) · L_n(t^d q_y)`. Polynomial identity (blueprint erratum F3):
 q_y (F − F(y)) = (ψ − ψ(y)) D_F with D_F = (F − F(y))/(t − y) ∈ P_2. -/
@@ -457,12 +459,12 @@ theorem orth_root_m4 (n : ℕ) (c r s : K)
   have h1 := h 1 (by norm_num)
   have h2 := h 2 (by norm_num)
   rw [show (X ^ 0 * (X - C c) * ((X - C s) * hFam r .m4) : K[X]) = C (-c * s * r) * X ^ 1 + C (c * s + c * r + s * r) * X ^ 2 + C (-c - s - r) * X ^ 3 + C (1) * X ^ 4 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h0
+    simp only [hFam, map_add, map_sub, map_mul, map_neg, map_one]; ring] at h0
   rw [show (X ^ 1 * (X - C c) * ((X - C s) * hFam r .m4) : K[X]) = C (-c * s * r) * X ^ 2 + C (c * s + c * r + s * r) * X ^ 3 + C (-c - s - r) * X ^ 4 + C (1) * X ^ 5 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h1
+    simp only [hFam, map_add, map_sub, map_mul, map_neg, map_one]; ring] at h1
   rw [show (X ^ 2 * (X - C c) * ((X - C s) * hFam r .m4) : K[X]) = C (-c * s * r) * X ^ 3 + C (c * s + c * r + s * r) * X ^ 4 + C (-c - s - r) * X ^ 5 + C (1) * X ^ 6 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h2
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c0, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h0 h1 h2
+    simp only [hFam, map_add, map_sub, map_mul, map_neg, map_one]; ring] at h2
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6] at h0 h1 h2
   have key : catMom n 8 * ((1 * ((n : K) + 1) * ((n : K) + 2) * ((n : K) + 8) * ((n : K) + 9)) * cub1 (n : K) r) = 0 := by
     unfold cub1
     generalize (catMom n 8 : K) = W at h0 h1 h2 ⊢
@@ -479,12 +481,12 @@ theorem orth_root_m1 (n : ℕ) (c r s : K)
   have h1 := h 1 (by norm_num)
   have h2 := h 2 (by norm_num)
   rw [show (X ^ 0 * (X - C c) * ((X - C s) * hFam r .m1) : K[X]) = C (-c * s * r) * X ^ 2 + C (c * s + c * r + s * r) * X ^ 3 + C (-c - s - r) * X ^ 4 + C (1) * X ^ 5 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h0
+    simp only [hFam, map_add, map_sub, map_mul, map_neg, map_one]; ring] at h0
   rw [show (X ^ 1 * (X - C c) * ((X - C s) * hFam r .m1) : K[X]) = C (-c * s * r) * X ^ 3 + C (c * s + c * r + s * r) * X ^ 4 + C (-c - s - r) * X ^ 5 + C (1) * X ^ 6 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h1
+    simp only [hFam, map_add, map_sub, map_mul, map_neg, map_one]; ring] at h1
   rw [show (X ^ 2 * (X - C c) * ((X - C s) * hFam r .m1) : K[X]) = C (-c * s * r) * X ^ 4 + C (c * s + c * r + s * r) * X ^ 5 + C (-c - s - r) * X ^ 6 + C (1) * X ^ 7 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h2
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c0, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h0 h1 h2
+    simp only [hFam, map_add, map_sub, map_mul, map_neg, map_one]; ring] at h2
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h0 h1 h2
   have key : catMom n 8 * ((1 * ((n : K) + 1) * ((n : K) + 2) * ((n : K) + 9)) * cub2 (n : K) r) = 0 := by
     unfold cub2
     generalize (catMom n 8 : K) = W at h0 h1 h2 ⊢
@@ -521,9 +523,9 @@ theorem R23_m4 (a : ℕ) (x y : K) (hyx : y = 2 * x)
     (h0 : LmomA a ((X - C y) * hFam x .m4) = 0) (h1 : LmomA (a + 1) ((X - C y) * hFam x .m4) = 0) :
     False := by
   rw [show ((X - C y) * hFam x .m4 : K[X]) = C (x * y) * X ^ 1 + C (-x - y) * X ^ 2 + C (1) * X ^ 3 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h0 h1
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c0, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h0
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_d0, peS_d1, peS_d2, peS_d3, peS_d4, peS_d5, peS_d6] at h1
+    simp only [hFam, map_sub, map_mul, map_neg, map_one]; ring] at h0 h1
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c1, peS_c2, peS_c3] at h0
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_d1, peS_d2, peS_d3] at h1
   have key : catMom a 8 * (1 * ((a : K) + 5) * ((a : K) + 1) ^ 2 * ((a : K) + 6) ^ 2 * ((a : K) + 7) ^ 2 * ((a : K) + 8) ^ 2 * ((a : K) + 9) ^ 2) = 0 := by
     generalize (catMom a 8 : K) = W at h0 h1 hyx ⊢
     generalize (a : K) = m at h0 h1 hyx ⊢
@@ -537,9 +539,9 @@ theorem R23_m1 (a : ℕ) (x y : K) (hyx : 3 * y = 5 * x)
     (h0 : LmomA a ((X - C y) * hFam x .m1) = 0) (h1 : LmomA (a + 1) ((X - C y) * hFam x .m1) = 0) :
     False := by
   rw [show ((X - C y) * hFam x .m1 : K[X]) = C (x * y) * X ^ 2 + C (-x - y) * X ^ 3 + C (1) * X ^ 4 by
-    simp only [psiA, qdivA, hFam, map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat]; ring] at h0 h1
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c0, peS_c1, peS_c2, peS_c3, peS_c4, peS_c5, peS_c6, peS_c7] at h0
-  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_d0, peS_d1, peS_d2, peS_d3, peS_d4, peS_d5, peS_d6] at h1
+    simp only [hFam, map_sub, map_mul, map_neg, map_one]; ring] at h0 h1
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_c2, peS_c3, peS_c4] at h0
+  simp only [peS_Ladd, LmomA_C_mul_X_pow, peS_d2, peS_d3, peS_d4] at h1
   have key : catMom a 8 * (1 * ((a : K) + 6) * ((a : K) + 1) ^ 2 * ((a : K) + 7) ^ 2 * ((a : K) + 8) ^ 2 * ((a : K) + 9) ^ 2) = 0 := by
     generalize (catMom a 8 : K) = W at h0 h1 hyx ⊢
     generalize (a : K) = m at h0 h1 hyx ⊢

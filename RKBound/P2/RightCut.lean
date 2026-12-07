@@ -148,7 +148,7 @@ theorem Esp_le_Tsp (a : Tab K) (r k : ℕ) : Esp a r k ≤ Tsp K k := by
   exact paX_rpoly_mem y k
 
 /-- lem:rightcut: `dim T_k - dim E ≤ dim P W_{k+2}(A_{1:r})` (node 68). -/
-public theorem rightcut {a : Tab K} {r k : ℕ} (hI : Irred a r) (hk : k + 2 ≤ r) :
+public theorem rightcut {a : Tab K} {r k : ℕ} (_hI : Irred a r) (hk : k + 2 ≤ r) :
     Module.finrank K (Tsp K k) ≤ Module.finrank K (Esp a r k) + Module.finrank K (PW a r (k + 2)) := by
   classical
   have : FiniteDimensional K (Tsp K k) :=

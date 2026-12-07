@@ -115,10 +115,11 @@ section TailLevel
 
 variable [CharZero K] {a : Tab K} {b d v : Vec K} {n e J : ℕ} {H : ℕ → K}
 
+omit [CharZero K] in
 /-- **T4(a)**: `H3 ≠ 0` gives nonzero subdiagonal path, `Cv = c_e v + θ Av` on the tail, and
 `eq:rec4`. -/
 theorem tail4_a (hT : TailData a b d v n (e + 4) J H) (hJ : 3 ≤ J) (hv : ∀ i < e, v i = 0)
-    (hds : d (e + 3) ≠ 0) (hbs : b (e + 3) ≠ 0) (hcs : nodes a (e + 3) ≠ 1) (h3 : H 3 ≠ 0) :
+    (hds : d (e + 3) ≠ 0) (_hbs : b (e + 3) ≠ 0) (_hcs : nodes a (e + 3) ≠ 1) (h3 : H 3 ≠ 0) :
     a (e + 3) (e + 2) * a (e + 2) (e + 1) * a (e + 1) e * v e ≠ 0 ∧
     ∃ θ : K, (∀ i < e + 4, mulC a v i = nodes a e * v i + θ * mulA a v i) ∧
       ∀ j ≤ 2, (1 - nodes a e) * H j = (θ + (n : K) + (j : K) + 1) * H (j + 1) := by
@@ -145,6 +146,7 @@ theorem tail4_a (hT : TailData a b d v n (e + 4) J H) (hJ : 3 ≤ J) (hv : ∀ i
   have := t4_rec hT hθ (j := j) (by omega)
   simpa using this
 
+omit [CharZero K] in
 /-- **T4(b)**: `H2 H3 ≠ 0` gives `c_e = c_{e+1}`, `Cv = c_e v` on the tail and
 `(1 - c_e) H_j = (n+j+1) H_{j+1}`, `j ≤ 2`. -/
 theorem tail4_b (hT : TailData a b d v n (e + 4) J H) (hJ : 3 ≤ J) (hv : ∀ i < e, v i = 0)
@@ -211,7 +213,7 @@ theorem tail4_c (hT : TailData a b d v n (e + 4) J H) (hJ : 3 ≤ J) (hv : ∀ i
 
 /-- **T4(d′)** (E5): `H3 = 0` ⇒ `H2 = 0`. -/
 public theorem tail4_d (hT : TailData a b d v n (e + 4) J H) (hJ : 3 ≤ J) (hv : ∀ i < e, v i = 0)
-    (hds : d (e + 3) ≠ 0) (hbs : b (e + 3) ≠ 0) (hcs : nodes a (e + 3) ≠ 1)
+    (_hds : d (e + 3) ≠ 0) (hbs : b (e + 3) ≠ 0) (hcs : nodes a (e + 3) ≠ 1)
     (h3 : H 3 = 0) : H 2 = 0 := by
   by_cases ha : a (e + 3) (e + 2) = 0
   · -- E5: this branch forces `c_e = c_{e+1} = 1`, hence `(n+2) H 2 = 0`.

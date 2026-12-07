@@ -40,7 +40,7 @@ theorem d2b_isG {n : ℕ} {a : Tab K} {b : Vec K} (h : Cat n 8 11 a b) (x : LCom
 
 /-- **A2b3** (Step 2(b), first bullet): u_x vanishing on stages 7..11 vanishes on 2..11
 (T-wts(a) on A_{1:6}, then lem:irr(c) with r = 6). -/
-theorem S2_inj {n : ℕ} {a : Tab K} {b : Vec K} (h : Cat n 8 11 a b) (hc : nodes a 10 ≠ 1)
+theorem S2_inj {n : ℕ} {a : Tab K} {b : Vec K} (h : Cat n 8 11 a b) (_hc : nodes a 10 ≠ 1)
     (x : LComb K 2) (hz : ∀ i, 6 ≤ i → i ≤ 10 → lvecL a 11 b 2 x i = 0) :
     ∀ i, 1 ≤ i → i ≤ 10 → lvecL a 11 b 2 x i = 0 := by
   obtain ⟨q, hq, hqe⟩ := d2b_weight_poly (n := n) x
